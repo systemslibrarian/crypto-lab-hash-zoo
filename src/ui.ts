@@ -356,6 +356,7 @@ function buildAppHtml(): string {
             <text x="26" y="155">256-bit out</text>
           </svg>
           <p>Both withhold the capacity from the digest. Different suffixes separate SHA3-256 from Keccak-256.</p>
+          <p>SHA3-256 has a 256-bit digest and a 512-bit capacity. The generic collision strength is 128 bits because a birthday search compares pairs of digests. The capacity alone would give a higher bound. <a href="https://doi.org/10.6028/NIST.FIPS.202">FIPS 202, Table 4</a>.</p>
         </article>
 
         <article class="diagram-card">

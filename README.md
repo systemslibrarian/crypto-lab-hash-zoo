@@ -38,7 +38,9 @@ The "Time (avg µs)" row is an in-browser average over 100 iterations. It is del
 
 ## Keccak-256 versus SHA3-256
 
-Both use Keccak-f[1600] with 24 rounds, a 1088-bit rate, a 512-bit capacity, and a 256-bit digest. SHA3-256 adds the SHA-3 domain-separation suffix before padding. For byte-aligned input, the combined suffix/padding encodings are `0x06` for SHA3-256 and `0x01` for original Keccak-256. They give different digests and must not be substituted for each other. The encodings are handled by the primitives; users should not append these bytes to the message themselves.
+Both use Keccak-f[1600] with 24 rounds, a 1088-bit rate, a 512-bit capacity, and a 256-bit digest. SHA3-256 adds the SHA-3 domain-separation suffix before padding. For byte-aligned input, the combined suffix/padding encodings are `0x06` for SHA3-256 and `0x01` for original Keccak-256. They give different digests and must not be substituted for each other. The primitives apply these encodings.
+
+SHA3-256 has a 256-bit digest and a 512-bit capacity. The generic collision strength is 128 bits because a birthday search compares pairs of digests. The capacity alone would give a higher bound. [FIPS 202, Table 4](https://doi.org/10.6028/NIST.FIPS.202)
 
 Enter `abc`, then clear the input, to compare both functions in Section A. Keccak-256 also participates in the avalanche cards, every-bit sweep, indicative timing, and copy controls. MD5 and SHA-1 now participate in all of those comparisons too, clearly labelled **legacy · collision-broken**. Their bit grids and percentages use the real digest lengths, not padded 256-bit outputs. A near-50% avalanche pattern measures diffusion, not security. [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) demonstrates their broken collision resistance with published pairs. They are historical teaching examples, not choices for new signatures or adversarial integrity checks.
 
