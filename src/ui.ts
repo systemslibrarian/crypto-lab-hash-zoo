@@ -207,7 +207,9 @@ function buildAppHtml(): string {
         <li><strong>Deterministic</strong> — the same input always gives the same fingerprint.</li>
         <li><strong>Fixed-size</strong> — the comparison uses a fixed digest length for each algorithm. SHA-256 returns 256 bits for a tweet or a movie.</li>
         <li><strong>Preimage resistance</strong> — given a digest, finding an input that produces it should be computationally infeasible. A short list of possible messages can still be checked by hashing each one.</li>
+        <li><strong>Collision resistance</strong> — finding any two distinct inputs with the same digest should be infeasible. This is a different task from matching a digest chosen in advance.</li>
       </ul>
+      <p>A hash does not encrypt a message or identify its sender. Anyone can recompute an unkeyed digest after changing a file, so an integrity check needs a trusted expected digest, a MAC such as HMAC, or a verified signature. SHA-256, SHA-384 and SHA-512 belong to SHA-2; their numbers name digest lengths. Sources: <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4</a> and <a href="https://www.rfc-editor.org/rfc/rfc2104.html">RFC 2104 §1</a>.</p>
       <div class="intro-live">
         <label for="intro-input">Try it — type anything:</label>
         <input id="intro-input" type="text" value="hello" autocomplete="off" spellcheck="false" />
@@ -439,9 +441,10 @@ function buildAppHtml(): string {
       </div>
       <details>
         <summary>Why this matters</summary>
-        <p>SHA-256 and SHA-3 produce the same output size and both look like random noise, but their internal designs are completely different. SHA-2 uses a sequential Merkle-Damgaard construction that processes blocks one at a time. SHA-3 uses a sponge that absorbs input and squeezes output, making it immune to length extension attacks by design. BLAKE3 goes further: it is a binary tree of hashes, so it can be computed in parallel across CPU cores. Understanding the construction tells you which attack surface you are accepting.</p>
+        <p>SHA-256 and SHA3-256 both produce 256-bit digests, but SHA-3 also specifies other output lengths. Their internal designs differ (<a href="https://doi.org/10.6028/NIST.FIPS.202">FIPS 202</a>). SHA-2 uses a sequential Merkle-Damgaard construction that processes blocks one at a time. SHA-3 uses a sponge that absorbs input and squeezes output, making it immune to length extension attacks by design. BLAKE3 goes further: it is a binary tree of hashes, so it can be computed in parallel across CPU cores. Understanding the construction tells you which attack surface you are accepting.</p>
       </details>
     </section>
+    <p class="mini-note">Further reading (secondary explanation): CEO Economy, <a href="https://ceoeconomy.com/article/aes-sha-symmetric-encryption-hashing-explained-quantum-grover">AES and SHA-2, the other half of encryption</a> (10 December 2026). For the difference between quantum preimage and collision searches, see the <a href="https://systemslibrarian.github.io/crypto-lab-grover/">Grover lab</a>; a search formula alone is not a practical attack estimate.</p>
     <section class="research-context" id="reduced-sha2" aria-labelledby="sha2-research-heading" style="padding:1.25rem;margin-top:1.5rem;line-height:1.7">
 <h2 id="sha2-research-heading">Reduced-round SHA-2 research</h2>
 <p><a style="color:inherit;text-decoration:underline" href="https://eprint.iacr.org/2026/232" target="_blank" rel="noopener noreferrer">EUROCRYPT 2026 work, received 12 February 2026</a> reaches 37-step SHA-256 collision attacks.</p>
