@@ -6,6 +6,8 @@ Hash Zoo is an interactive side-by-side comparison of six hash functions: SHA-25
 
 Section D adds an AES-128 Davies–Meyer teaching hash using `@noble/ciphers`, with free-start preimages, fixed points, and an ambiguous-padding collision. It preserves the existing full-round hash comparison and length-extension paths.
 
+The **Challenge** turns Section D's missing-feed-forward weakness into a student-written Python experiment. Each trial publishes a fresh AES-128 message block and target, keeps a fresh non-zero preimage hidden, and permits one inverse-block query. The checker accepts only the exact 16-byte preimage after independently reproducing the target and proving that restoring Davies–Meyer feed-forward changes it. Python runs locally in an isolated browser worker; a downloadable kit supplies the same contract for offline work.
+
 Every digest, forged tag, and avalanche count in Sections A–C is computed in-browser from the real `@noble/hashes` primitives — no hardcoded or faked output. The length-extension forgery is proven at runtime by recomputing SHA-256 over the reconstructed message from scratch and asserting equality.
 
 ## Exhibits
@@ -15,7 +17,9 @@ Every digest, forged tag, and avalanche count in Sections A–C is computed in-b
 3. **Section B — Avalanche Effect.** Flip one input bit (shown highlighted in an input-bit strip) and watch ~50% of the 256 output bits flip. A per-byte heatmap encodes how many bits changed in each output byte (uniform diffusion), and a "flip every bit" sweep plots the distribution of output-diff percentages, showing ~50% is a statistical law, not one lucky result.
 4. **Section C — Construction Comparison + length extension.** Merkle-Damgård, sponge, and tree diagrams, plus an interactive length-extension forgery: from a published SHA-256 tag and its length alone (never the secret bytes), append attacker data and produce a valid extended tag — then see it verified against a from-scratch recompute. Contrasts with the sponge's withheld capacity lane.
 5. **Section D — A hash from a block cipher.** Wire a real AES block through feed-forward XOR, remove the wire to get a free-start preimage in one decryption, compute a fixed point, and compare zero-fill with length-delimited padding. Inspect every AES block of both message chains; a separate chosen-IV experiment repeats the fixed point. This 128-bit-state teaching hash is not for use.
-6. **Info Panel.** Tabbed construction notes with inline jargon glossaries (IV, chaining value, rate/capacity, sponge, XOF, SIMD) and "Advanced" disclosures gating Davies-Meyer and Keccak-f[1600], plus guidance on choosing a hash function.
+6. **Challenge — recover the missing-wire preimage.** Write `recover(oracle)` in Python, inspect the fresh public block and target, use at most one inverse query, and return the raw 16-byte AES input. Run identifiers, transcripts, success intervals, a fixed-answer baseline, solution disclosure, safe share links, and the offline Python kit make the result reproducible.
+7. **Info Panel.** Tabbed construction notes with inline jargon glossaries (IV, chaining value, rate/capacity, sponge, XOF, SIMD) and "Advanced" disclosures gating Davies-Meyer and Keccak-f[1600], plus guidance on choosing a hash function.
+8. **Further reading.** Five reviewed primary or governing sources are attached to the exhibits they support: FIPS 180-4, FIPS 202, the 2026 ToSC sponge analysis, the official C2SP BLAKE3 specification, and Deniz Toz's KU Leuven dissertation for the Davies–Meyer fixed-point and free-start context.
 
 ## When to Use It
 
@@ -31,6 +35,8 @@ Every digest, forged tag, and avalanche count in Sections A–C is computed in-b
 **[systemslibrarian.github.io/crypto-lab-hash-zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)**
 
 Start with the "what is a hash?" box and type to watch a live fingerprint. Type or paste any message into the Section A textarea and click "Hash All Six" to see hex output and construction metadata for all six algorithms (timing lives behind the "show indicative timing" toggle). Use the bit-position slider in Section B to flip a single bit — the flipped input bit is highlighted in an input strip beside the avalanche grids (128, 160, or 256 cells) — then run the "flip every bit" sweep to see the ~50% distribution. In Section C, run the length-extension forgery to watch a valid extended SHA-256 tag appear from a published tag alone. Click "Padding info" to inspect the SHA-256 padded block and SHA-3 rate/capacity split.
+
+In the Challenge, run the starter as a fixed-answer control, then use `oracle.info()` and the single `oracle.inverse(block)` call to recover each fresh target. A blind fixed block succeeds with probability about 2^-128; the one-decryption solution should recover every eligible trial.
 
 ## About the Timings (read before comparing speeds)
 
@@ -74,17 +80,24 @@ Sources: [Keccak Team specification summary](https://keccak.team/keccak_specs_su
 ```bash
 git clone https://github.com/systemslibrarian/crypto-lab-hash-zoo
 cd crypto-lab-hash-zoo
-npm install
+npm ci
 npm run dev
 ```
+
+The browser needs no server-side Python. To run the downloadable kit's tests and reference game locally, use `npm run test:python`; the script creates a temporary virtual environment from the pinned `python/requirements.txt` and removes it afterward.
 
 ## Tests
 
 The hash wiring is covered by unit tests (Vitest) so a mislabelled or swapped algorithm cannot ship silently:
 
 ```bash
-npm test        # known-answer vectors + property/round-trip tests
-npm run test:e2e    # Playwright: rendered-claim gate + axe-core accessibility gate
+npm run test:unit              # 69 Vitest unit/property/contract tests
+npm run test:python            # 5 offline Python-kit tests + 3 reference trials
+npm run test:challenge         # 11 production-browser Challenge tests
+npm run test:e2e               # 70 full Playwright claim/accessibility tests
+npm run test:challenge-mutations # 15 named Challenge defects must be killed
+npm test                       # unit + Python + Challenge mutation gates
+npm run check                  # build + unit + Python + complete browser suite
 ```
 
 `src/hasher.test.ts` asserts:
@@ -119,8 +132,8 @@ verdict cannot ship either. It asserts:
   clipboard write, and attacker-supplied HTML in the append field being escaped rather than executed.
   Each also asserts the live-region announcement matches what is on screen.
 
-`npm test` runs only the Vitest unit suite; the Playwright suite in `e2e/` is excluded from it and
-run separately via `npm run test:e2e` (`npm run test:a11y` is the same command, kept as an alias).
+The Playwright suite in `e2e/` runs separately via `npm run test:e2e`
+(`npm run test:a11y` is the same complete browser command, kept as an alias).
 
 Section D adds 11 unit tests, including all four AES-128 ECB blocks
 from NIST SP 800-38A F.1.1/F.1.2 in both directions and the complete 64-byte
@@ -141,6 +154,15 @@ refuses to count stale served scripts as mutation kills.
 The new section is included in the complete accessibility walks, with an
 additional 320px state walk. No header, theme, footer, existing hash primitive,
 length-extension code or reduced-round research exhibit is changed.
+
+The Python Challenge adds six focused unit tests, five offline-kit tests, and
+eleven production-browser tests. The browser coverage includes 10/10 recovery,
+a 0/10 fixed-block control, strict schemas and budgets, fresh-run lifecycle,
+exceptions, wrong result types, an externally terminated infinite loop, runtime
+load failure, share-fragment safety, and axe/reflow scans at 1280, 380, and 320
+pixels. `npm run test:challenge-mutations` builds and tests 15 concrete source
+defects, requires the named owner to kill each one, and verifies that both source
+and production artifact return exactly to the baseline afterward.
 
 Sources: [NIST SP 800-38A, Appendix F](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf);
 [FIPS 180-4 §6.2.2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf);

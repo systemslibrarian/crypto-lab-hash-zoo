@@ -1,0 +1,103 @@
+{
+  "recordedAt": "2026-12-17T00:35:18.386Z",
+  "source": "src/challenge/free-start-preimage.ts",
+  "expectedMutationCount": 15,
+  "baselinePassed": true,
+  "baselineArtifactSha256": "ff9ce83c514c34869ce2d7127a884b575123010bdb5cb8694102fd64254b953d",
+  "sourceSha256": "c89da96d7e86fb4b6e6d1e3fb46b0a630a90bbd4ed025c7fec915f893e1926d4",
+  "mutations": [
+    {
+      "name": "block width reduced",
+      "owner": "pins one info call, one inverse query and an exact 16-byte answer",
+      "mutantArtifactSha256": "7e6863b78ae129edc1679530923ff3b97de4c71d726f606af9d241ba1deffd83",
+      "killed": true
+    },
+    {
+      "name": "inverse budget widened",
+      "owner": "pins one info call, one inverse query and an exact 16-byte answer",
+      "mutantArtifactSha256": "74d810fc5d9b62a5db7b904392fc85de5c4f6c267b6e31a74c0263b0d4dd82fe",
+      "killed": true
+    },
+    {
+      "name": "second info call accepted",
+      "owner": "enforces strict info, inverse and result schemas",
+      "mutantArtifactSha256": "c738da285efd757c2f2e2700543d9eda666ffaad433a2676dffd502d8411a253",
+      "killed": true
+    },
+    {
+      "name": "15-byte inverse input accepted",
+      "owner": "enforces strict info, inverse and result schemas",
+      "mutantArtifactSha256": "14416557fa9bcaf9ae71808740794f645b29104727d8fdb266117139452bb8fa",
+      "killed": true
+    },
+    {
+      "name": "15-byte answer accepted",
+      "owner": "enforces strict info, inverse and result schemas",
+      "mutantArtifactSha256": "e6fdbbcc9f19c8a797324629ea49738a78fef40290efce34952d3081d7edffe6",
+      "killed": true
+    },
+    {
+      "name": "zero-preimage control admitted",
+      "owner": "enforces strict info, inverse and result schemas",
+      "mutantArtifactSha256": "efeb52292c86c1fe3d329a569df29f54c062bd2024284f4396104198c4ebb750",
+      "killed": true
+    },
+    {
+      "name": "inverse query re-encrypts its result",
+      "owner": "accepts the one-decryption preimage and rejects a fixed control",
+      "mutantArtifactSha256": "06c452ef2418673014f6b89ce77f4ba4b6dfcde7f5cff031f43fb79ff3043880",
+      "killed": true
+    },
+    {
+      "name": "exact preimage comparison inverted",
+      "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
+      "mutantArtifactSha256": "c46ca1f66fbbd475955e65d5865c430b6321fe282ed0ef7009c26403b8176ab5",
+      "killed": true
+    },
+    {
+      "name": "target comparison inverted",
+      "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
+      "mutantArtifactSha256": "a18e0e39e8ea8258f5c3b1cb91ce862159daa528eb82c7d5d6ede5c05e1222b0",
+      "killed": true
+    },
+    {
+      "name": "feed-forward strict mismatch inverted",
+      "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
+      "mutantArtifactSha256": "9546c18b08b9093ec47e9c89b33ee2b948101a2118f203796e728d50ea4b21bf",
+      "killed": true
+    },
+    {
+      "name": "exact condition removed from win",
+      "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
+      "mutantArtifactSha256": "4721786151bc693292a790e2baeadc8bbbc54b329c7d5890b9fb4dd3e3310cb6",
+      "killed": true
+    },
+    {
+      "name": "target condition removed from win",
+      "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
+      "mutantArtifactSha256": "9e3306efec0fc199ef32d2995e2fffa6ff6f851d128ddc4c0b564e0016aaa530",
+      "killed": true
+    },
+    {
+      "name": "feed-forward condition removed from win",
+      "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
+      "mutantArtifactSha256": "34d021211c18762a47f2ea0a6912622493e0e2a85b4aedacba9dad769ed8cde9",
+      "killed": true
+    },
+    {
+      "name": "info-call condition removed from win",
+      "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
+      "mutantArtifactSha256": "bd189051bcfefa995f63633d73e19cc7e129f4a442d07b6b2fe21cf3a47e252a",
+      "killed": true
+    },
+    {
+      "name": "inverse-call condition removed from win",
+      "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
+      "mutantArtifactSha256": "ab5631b9bd910dcc5702fdfd301b7484fea50e0c7b7afa0d968870d1cacb3c7e",
+      "killed": true
+    }
+  ],
+  "restored": true,
+  "restoredArtifactSha256": "ff9ce83c514c34869ce2d7127a884b575123010bdb5cb8694102fd64254b953d",
+  "allKilled": true
+}

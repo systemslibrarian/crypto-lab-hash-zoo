@@ -126,6 +126,62 @@ p {
   animation: rise 0.45s ease-out;
 }
 
+/* Shared Challenge and Further reading surfaces. */
+.challenge-callout {
+  margin: -0.5rem 0 1.35rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--border-strong));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+}
+.challenge-callout a {
+  display: block;
+  color: var(--primary-strong);
+  font-weight: 700;
+  text-underline-offset: 2px;
+}
+.challenge-shell { padding: 1rem 0; }
+#challenge.student-workspace {
+  --student-accent: var(--primary);
+  --student-accent-hover: var(--primary-strong);
+  --student-accent-ink: var(--on-primary);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-soft);
+  --student-surface: var(--surface);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--muted);
+  --student-text-muted: var(--muted);
+  --student-ok: var(--success);
+  --student-ok-bg: color-mix(in srgb, var(--success) 12%, var(--surface));
+  --student-ok-ink: var(--bg);
+  --student-warning: var(--danger);
+  --student-warning-bg: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  --student-alarm: var(--danger);
+  --student-alarm-bg: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--font-mono);
+}
+.reading-section {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.reading-section h2 { margin-top: 0; }
+.reading-list {
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.35rem;
+  min-width: 0;
+}
+.reading-list > li { min-width: 0; overflow-wrap: anywhere; }
+.reading-refs { display: block; color: var(--primary-strong); font-weight: 700; }
+.reading-why { margin: 0.35rem 0 0; color: var(--muted); }
+
 .badge {
   display: inline-block;
   padding: 0.2rem 0.6rem;

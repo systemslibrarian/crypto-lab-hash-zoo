@@ -4,25 +4,31 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "check": "npm run build && npm run test:unit && npm run test:python && npm run test:e2e",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "npm run test:unit && npm run test:python && npm run test:challenge-mutations",
+    "test:unit": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:a11y": "playwright test",
+    "test:challenge": "playwright test e2e/challenge.spec.ts",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
+    "test:python": "sh scripts/test-python.sh",
     "test:mutations:dm": "node scripts/check-dm-mutations.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
   },
   "dependencies": {
     "@noble/ciphers": "^2.4.0",
-    "@noble/hashes": "^2.4.0"
+    "@noble/hashes": "2.4.0"
   }
 }

@@ -1,4 +1,6 @@
 import { mountBlockCipherSection } from './blockcipher/panel';
+import { readingSectionMarkup } from './reading';
+import { mountHashZooChallenge } from './student-challenge';
 import { describeBitFlip, inputBitStrip, maxBitPosition } from './avalanche';
 import {
   avalancheAnalysis,
@@ -199,6 +201,10 @@ function buildAppHtml(): string {
         <p class="cl-hero-why-text">Hashes support file checks, signatures, and blockchains. Watch a one-bit input change spread across a digest, then try a length-extension attack. Avalanche illustrates diffusion; it does not prove collision resistance or authenticate a message.</p>
       </aside>
     </header>
+
+    <aside class="challenge-callout" aria-label="Challenge entry">
+      <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+    </aside>
 
     <section class="panel" id="hash-intro">
       <h2>Start here - What is a hash?</h2>
@@ -453,6 +459,14 @@ function buildAppHtml(): string {
 </section>
 </main>
 
+    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+
+    <section
+      id="lecture-reading"
+      class="reading-section"
+      aria-labelledby="lecture-reading-title"
+    ></section>
+
     <footer class="panel footer-panel">
       <nav aria-label="Related demos">
         Related demos:
@@ -673,6 +687,19 @@ export function initHashZoo(): void {
 
   app.innerHTML = buildAppHtml();
   mountBlockCipherSection(app.querySelector<HTMLElement>('#info-panel')!);
+  const challenge = app.querySelector<HTMLElement>('#challenge');
+  const reading = app.querySelector<HTMLElement>('#lecture-reading');
+  if (!challenge || !reading) throw new Error('Challenge and Further reading shells are required.');
+  mountHashZooChallenge(challenge);
+  reading.innerHTML = readingSectionMarkup();
+
+  const normalizeChallengeHash = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  normalizeChallengeHash();
+  window.addEventListener('hashchange', normalizeChallengeHash);
 
   // Inline jargon definitions are revealed on :hover/:focus-within. Without a
   // tab stop the .term span can never receive focus, so keyboard-only users
