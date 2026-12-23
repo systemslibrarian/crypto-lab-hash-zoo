@@ -13,7 +13,6 @@ import {
   INVERSE_BUDGET,
   createFreeStartPreimageChallenge,
 } from './challenge/free-start-preimage.js';
-import { withReading } from './reading.js';
 
 export const PYTHON_STARTER = starter;
 export const PYTHON_INVERSE_ONCE = solution;
@@ -32,7 +31,7 @@ const exercise: StudentExercise<Uint8Array> = {
     explanation:
       'Recovery success is the fraction of fresh message blocks and targets for which the exact 16-byte input independently reproduces the target and the restored feed-forward control does not. A blind 128-bit block succeeds with probability about 2^-128.',
   },
-  card: withReading('challenge', {
+  card: {
     construction:
       "The broken compression is h'(m, x) = AES_m(x): the 16-byte message block is the AES key, the 16-byte chaining value is its input, and the feed-forward XOR is absent.",
     game:
@@ -41,7 +40,19 @@ const exercise: StudentExercise<Uint8Array> = {
       `Exactly ${INFO_BUDGET} free info call and exactly ${INVERSE_BUDGET} inverse AES-block query. The result must be exactly ${BLOCK_BYTES} bytes; missing or extra queries, malformed calls and wrong types fail closed.`,
     predict:
       'One inverse call should recover every eligible trial. A fixed 16-byte answer should almost never succeed.',
-  }),
+    // The card's reading note and link, as the shared withReadingNotes helper wrote them
+    // before the Further reading list moved to src/reading.json (the same thesis is listed
+    // there for Section D and the Challenge).
+    notes: [
+      'Read: Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7. The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start.',
+    ],
+    links: [
+      {
+        href: 'https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223',
+        label: 'Toz (2013); official KU Leuven thesis, no DOI, official source (no DOI)',
+      },
+    ],
+  },
   starter: `async function attack(oracle) { const info = await oracle.info(); return oracle.inverse(info.target); }`,
   python: {
     starter,

@@ -1,5 +1,4 @@
 import { mountBlockCipherSection } from './blockcipher/panel';
-import { readingSectionMarkup } from './reading';
 import { mountHashZooChallenge } from './student-challenge';
 import { describeBitFlip, inputBitStrip, maxBitPosition } from './avalanche';
 import {
@@ -461,29 +460,6 @@ function buildAppHtml(): string {
 
     <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 
-    <section
-      id="lecture-reading"
-      class="reading-section"
-      aria-labelledby="lecture-reading-title"
-    ></section>
-
-    <footer class="panel footer-panel">
-      <nav aria-label="Related demos">
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-babel-hash/" target="_blank" rel="noreferrer">crypto-lab-babel-hash</a>
-        <a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/" target="_blank" rel="noreferrer">crypto-lab-merkle-vault</a>
-        <a href="https://systemslibrarian.github.io/crypto-lab-collision-vault/" target="_blank" rel="noreferrer">crypto-lab-collision-vault</a>
-        <a href="https://systemslibrarian.github.io/crypto-lab-mac-race/" target="_blank" rel="noreferrer">crypto-lab-mac-race</a>
-        <a href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/" target="_blank" rel="noreferrer">crypto-lab-kdf-chain</a>
-      </nav>
-      <nav aria-label="More crypto-lab demos">
-        <a href="https://systemslibrarian.github.io/crypto-lab/babel-hash/" target="_blank" rel="noreferrer">babel-hash</a>
-        <a href="https://systemslibrarian.github.io/crypto-lab/kdf-chain/" target="_blank" rel="noreferrer">kdf-chain</a>
-        <a href="https://systemslibrarian.github.io/crypto-lab/corrupted-oracle/" target="_blank" rel="noreferrer">corrupted-oracle</a>
-        <a href="https://systemslibrarian.github.io/crypto-lab/phantom-vault/" target="_blank" rel="noreferrer">phantom-vault</a>
-      </nav>
-    </footer>
-
     <dialog id="padding-modal" aria-labelledby="padding-modal-title">
       <h3 id="padding-modal-title">Padding Details</h3>
       <pre id="padding-content"></pre>
@@ -685,13 +661,13 @@ export function initHashZoo(): void {
     return;
   }
 
-  app.innerHTML = buildAppHtml();
+  // In front of the three blocks index.html already holds -- Further reading, Related demos and
+  // the scripture footer -- which close the page.
+  app.insertAdjacentHTML('afterbegin', buildAppHtml());
   mountBlockCipherSection(app.querySelector<HTMLElement>('#info-panel')!);
   const challenge = app.querySelector<HTMLElement>('#challenge');
-  const reading = app.querySelector<HTMLElement>('#lecture-reading');
-  if (!challenge || !reading) throw new Error('Challenge and Further reading shells are required.');
+  if (!challenge) throw new Error('The Challenge shell is required.');
   mountHashZooChallenge(challenge);
-  reading.innerHTML = readingSectionMarkup();
 
   const normalizeChallengeHash = (): void => {
     if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;

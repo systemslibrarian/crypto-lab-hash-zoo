@@ -1,0 +1,110 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "One record per DOI entry in src/reading.json. Metadata from OpenAlex (Crossref and doi.org cannot be fetched from the checking machine); title, year and first author compared with the Master Catalog row named by catalogId. The two entries without a DOI (the C2SP BLAKE3 specification and the Toz dissertation) have no record here.",
+  "records": [
+    {
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "title": "Secure hash standard",
+      "year": 2015,
+      "catalogId": "CL18621",
+      "citation": "National Institute of Standards and Technology, “Secure Hash Standard (SHS),” FIPS PUB 180-4, August 2015.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.6028/NIST.FIPS.180-4",
+      "catalogIdentityStatus": "DOI and title matched the Master Catalog row CL18621 (National Institute of Standards and Technology, 2015). OpenAlex lists no authors for the standard. Existing entry, text unchanged; first checked 2026-12-16."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.202",
+      "title": "SHA-3 standard : permutation-based hash and extendable-output functions",
+      "year": 2015,
+      "catalogId": "CL11472",
+      "citation": "National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions,” FIPS PUB 202, August 2015.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.6028/NIST.FIPS.202",
+      "catalogIdentityStatus": "DOI, title and year matched the Master Catalog row CL11472 (National Institute of Standards and Technology, 2015). OpenAlex lists no authors for the standard. Existing entry, text unchanged; first checked 2026-12-16."
+    },
+    {
+      "doi": "10.46586/tosc.v2026.i1.31-75",
+      "title": "Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction",
+      "authors": [
+        "Hongli LI",
+        "Changlun Li",
+        "Honggang Hu",
+        "Fengmei Liu"
+      ],
+      "year": 2026,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "pages": "31–75",
+      "volume": "2026",
+      "issue": "1",
+      "catalogId": "CL1410",
+      "citation": "Hongli Li, Changlun Li, Honggang Hu and Fengmei Liu, “Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction,” IACR Transactions on Symmetric Cryptology 2026(1), pp. 31–75.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2026.i1.31-75",
+      "catalogIdentityStatus": "DOI, title, year and first author Hongli Li matched the Master Catalog row CL1410. Existing entry, text unchanged; first checked 2026-12-16."
+    },
+    {
+      "doi": "10.1007/11426639_2",
+      "title": "How to Break MD5 and Other Hash Functions",
+      "authors": [
+        "Xiaoyun Wang",
+        "Hongbo Yu"
+      ],
+      "year": 2005,
+      "venue": "Lecture notes in computer science",
+      "pages": "19–35",
+      "catalogId": "CL10149",
+      "citation": "Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11426639_2",
+      "catalogIdentityStatus": "DOI, title and first author Xiaoyun Wang matched the Master Catalog row CL10149, which records no year; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings. OpenAlex has no abstract, so the note keeps to the title and to what the lab already says about MD5."
+    },
+    {
+      "doi": "10.1007/0-387-34805-0_39",
+      "title": "A Design Principle for Hash Functions",
+      "authors": [
+        "Ivan Bjerre Damgård"
+      ],
+      "year": 2007,
+      "venue": "Springer eBooks",
+      "pages": "416–427",
+      "catalogId": "CL14681",
+      "citation": "Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/0-387-34805-0_39",
+      "catalogIdentityStatus": "DOI and title matched the Master Catalog row CL14681 (venue Advances in Cryptology — CRYPTO ’89 Proceedings), which records no year or authors; OpenAlex gives Ivan Bjerre Damgård and 2007, the year of the Springer e-book record, while the citation uses 1990, the year the CRYPTO ’89 proceedings appeared. OpenAlex has no abstract, so the note keeps to the title and to the construction the paper is known for, which the lab builds."
+    },
+    {
+      "doi": "10.1007/3-540-45708-9_21",
+      "title": "Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV",
+      "authors": [
+        "John Black",
+        "Phillip Rogaway",
+        "Thomas Shrimpton"
+      ],
+      "year": 2002,
+      "venue": "Lecture notes in computer science",
+      "pages": "320–335",
+      "catalogId": "EP2002-0066",
+      "citation": "John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45708-9_21",
+      "catalogIdentityStatus": "DOI, title, year and first author John Black matched the Master Catalog row EP2002-0066. OpenAlex has no abstract, so the note keeps to the title and to the analysis the paper is known for; the lab's own claim is the one-decryption inversion it runs."
+    },
+    {
+      "doi": "10.1007/11426639_28",
+      "title": "Second Preimages on n-Bit Hash Functions for Much Less than 2 n Work",
+      "authors": [
+        "John M. Kelsey",
+        "Bruce Schneier"
+      ],
+      "year": 2005,
+      "venue": "Lecture notes in computer science",
+      "pages": "474–490",
+      "catalogId": "EP2004-0304",
+      "citation": "John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11426639_28",
+      "catalogIdentityStatus": "DOI, title and first author John Kelsey matched the Master Catalog row EP2004-0304. The catalog row gives 2004, the year of ePrint 2004/304; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings, which the citation uses. OpenAlex has no abstract, so the note keeps to the title and to what the lab's README already says about the paper (expandable messages; the long-message attack is not run here)."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "id": "babel-hash", "title": "Babel Hash" },
+  { "id": "merkle-vault", "title": "Merkle Vault" },
+  { "id": "collision-vault", "title": "Collision Vault" },
+  { "id": "mac-race", "title": "MAC Race" },
+  { "id": "kdf-chain", "title": "KDF Chain" }
+]

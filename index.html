@@ -140,7 +140,53 @@
     else dedupeBanner();
   })();
 </script>
-    <div id="app"></div>
+    <div id="app">
+      <!-- The hero, the exhibit strip, <main> and the Challenge are drawn by src/ui.ts in front of
+           these three, which close the page in the shared order. -->
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Start here — what is a hash?, Section C — construction comparison.</strong> National Institute of Standards and Technology, “Secure Hash Standard (SHS),” FIPS PUB 180-4, August 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Start here — what is a hash?: The standard governs the SHA-256 construction, padding and fixed-length digest facts used by the on-ramp and length-extension exhibit. Section C — construction comparison: The sequential SHA-256 state update and length padding are the construction facts exercised by the forgery.</li>
+      <li><strong>Section A — hash comparison.</strong> National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions,” FIPS PUB 202, August 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. Section A — hash comparison: The standard defines SHA3-256, its domain separation, rate, capacity and output length.</li>
+      <li><strong>Section A — hash comparison.</strong> Hongli Li, Changlun Li, Honggang Hu and Fengmei Liu, “Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction,” IACR Transactions on Symmetric Cryptology 2026(1), pp. 31–75. <a href="https://doi.org/10.46586/tosc.v2026.i1.31-75" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2026.i1.31-75</a>. Section A — hash comparison: The paper supplies the modern generic-security context for sponge-family bounds without turning a capacity number into a universal security claim.</li>
+      <li><strong>Section A — hash comparison.</strong> C2SP, “The BLAKE3 Hashing Framework,” version 1.0.0. <a href="https://c2sp.org/BLAKE3" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Section A — hash comparison: The official specification defines the fixed chunking, tree mode and update-boundary-independent digest used by the BLAKE3 column.</li>
+      <li><strong>Section A — MD5 collision attack.</strong> Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35. <a href="https://doi.org/10.1007/11426639_2" target="_blank" rel="noopener noreferrer">doi:10.1007/11426639_2</a>. The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B; this lab compares MD5’s digest and avalanche only, and Collision Vault shows a real collision.</li>
+      <li><strong>Sections C and D — the Merkle–Damgård design.</strong> Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427. <a href="https://doi.org/10.1007/0-387-34805-0_39" target="_blank" rel="noopener noreferrer">doi:10.1007/0-387-34805-0_39</a>. Damgård’s way of building a hash by iterating a collision-free fixed-size function over the message blocks, with the proof that the whole hash stays collision-free: the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes from its last chaining value, and Section D builds the same chain from AES.</li>
+      <li><strong>Section D and Challenge — block-cipher compression functions.</strong> John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335. <a href="https://doi.org/10.1007/3-540-45708-9_21" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45708-9_21</a>. Analyses, with the block cipher modelled as an ideal cipher, the 64 ways Preneel, Govaerts and Vandewalle listed of building a compression function from one block-cipher call, and separates the collision- and preimage-resistant ones, Davies–Meyer among them, from the rest. Section D and the Challenge strip Davies–Meyer of its feed-forward XOR and invert what is left with one AES decryption.</li>
+      <li><strong>Section D — a hash from a block cipher, Challenge.</strong> Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7. <a href="https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Section D — a hash from a block cipher: The thesis states the Davies–Meyer fixed-point equation and separates easy internal fixed points from reaching one from a prescribed IV. Challenge: The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start.</li>
+      <li><strong>Section D — fixed points and second preimages.</strong> John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490. <a href="https://doi.org/10.1007/11426639_28" target="_blank" rel="noopener noreferrer">doi:10.1007/11426639_28</a>. Builds expandable messages, from compression-function fixed points like the Davies–Meyer ones Section D computes or from multicollisions, and uses them to find second preimages of long messages for far less than 2ⁿ work. Section D finds a fixed point and repeats it under a chosen IV; it does not run the long-message attack.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-babel-hash/">Babel Hash</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/">Merkle Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-collision-vault/">Collision Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">MAC Race</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/">KDF Chain</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+      <footer class="scripture-footer">
+        <p class="footer-links">
+          More crypto-lab demos:
+          <a href="https://systemslibrarian.github.io/crypto-lab/babel-hash/" target="_blank" rel="noreferrer">babel-hash</a> ·
+          <a href="https://systemslibrarian.github.io/crypto-lab/kdf-chain/" target="_blank" rel="noreferrer">kdf-chain</a> ·
+          <a href="https://systemslibrarian.github.io/crypto-lab/corrupted-oracle/" target="_blank" rel="noreferrer">corrupted-oracle</a> ·
+          <a href="https://systemslibrarian.github.io/crypto-lab/phantom-vault/" target="_blank" rel="noreferrer">phantom-vault</a>
+        </p>
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

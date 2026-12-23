@@ -19,7 +19,7 @@ Every digest, forged tag, and avalanche count in Sections A–C is computed in-b
 5. **Section D — A hash from a block cipher.** Wire a real AES block through feed-forward XOR, remove the wire to get a free-start preimage in one decryption, compute a fixed point, and compare zero-fill with length-delimited padding. Inspect every AES block of both message chains; a separate chosen-IV experiment repeats the fixed point. This 128-bit-state teaching hash is not for use.
 6. **Challenge — recover the missing-wire preimage.** Write `recover(oracle)` in Python, inspect the fresh public block and target, use at most one inverse query, and return the raw 16-byte AES input. Run identifiers, transcripts, success intervals, a fixed-answer baseline, solution disclosure, safe share links, and the offline Python kit make the result reproducible.
 7. **Info Panel.** Tabbed construction notes with inline jargon glossaries (IV, chaining value, rate/capacity, sponge, XOF, SIMD) and "Advanced" disclosures gating Davies-Meyer and Keccak-f[1600], plus guidance on choosing a hash function.
-8. **Further reading.** Five reviewed primary or governing sources are attached to the exhibits they support: FIPS 180-4, FIPS 202, the 2026 ToSC sponge analysis, the official C2SP BLAKE3 specification, and Deniz Toz's KU Leuven dissertation for the Davies–Meyer fixed-point and free-start context.
+8. **Further reading.** The research papers and specifications behind the lab, each labelled with the exhibit it supports: FIPS 180-4 and FIPS 202, the 2026 ToSC sponge analysis, the official C2SP BLAKE3 specification, Wang and Yu's MD5 collision attack, Damgård's iterated-hash design principle, Black, Rogaway and Shrimpton's analysis of block-cipher compression functions, Deniz Toz's KU Leuven dissertation for the Davies–Meyer fixed-point and free-start context, and Kelsey and Schneier's fixed-point second-preimage attack. The list is under Further Reading below.
 
 ## When to Use It
 
@@ -171,13 +171,35 @@ Katz–Lindell, third edition, §6.2 Construction 6.3 and §7.3.1;
 for expandable messages only (the long-message attack is not executed here).
 The glossary now distinguishes SHA-256’s word-wise addition from this XOR.
 
+## Further Reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Start here — what is a hash?, Section C — construction comparison.** National Institute of Standards and Technology, “Secure Hash Standard (SHS),” FIPS PUB 180-4, August 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Start here — what is a hash?: The standard governs the SHA-256 construction, padding and fixed-length digest facts used by the on-ramp and length-extension exhibit. Section C — construction comparison: The sequential SHA-256 state update and length padding are the construction facts exercised by the forgery.
+- **Section A — hash comparison.** National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions,” FIPS PUB 202, August 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Section A — hash comparison: The standard defines SHA3-256, its domain separation, rate, capacity and output length.
+- **Section A — hash comparison.** Hongli Li, Changlun Li, Honggang Hu and Fengmei Liu, “Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction,” IACR Transactions on Symmetric Cryptology 2026(1), pp. 31–75. [doi:10.46586/tosc.v2026.i1.31-75](https://doi.org/10.46586/tosc.v2026.i1.31-75). Section A — hash comparison: The paper supplies the modern generic-security context for sponge-family bounds without turning a capacity number into a universal security claim.
+- **Section A — hash comparison.** C2SP, “The BLAKE3 Hashing Framework,” version 1.0.0. [Official source (no DOI)](https://c2sp.org/BLAKE3). Section A — hash comparison: The official specification defines the fixed chunking, tree mode and update-boundary-independent digest used by the BLAKE3 column.
+- **Section A — MD5 collision attack.** Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35. [doi:10.1007/11426639_2](https://doi.org/10.1007/11426639_2). The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B; this lab compares MD5’s digest and avalanche only, and Collision Vault shows a real collision.
+- **Sections C and D — the Merkle–Damgård design.** Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427. [doi:10.1007/0-387-34805-0_39](https://doi.org/10.1007/0-387-34805-0_39). Damgård’s way of building a hash by iterating a collision-free fixed-size function over the message blocks, with the proof that the whole hash stays collision-free: the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes from its last chaining value, and Section D builds the same chain from AES.
+- **Section D and Challenge — block-cipher compression functions.** John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335. [doi:10.1007/3-540-45708-9_21](https://doi.org/10.1007/3-540-45708-9_21). Analyses, with the block cipher modelled as an ideal cipher, the 64 ways Preneel, Govaerts and Vandewalle listed of building a compression function from one block-cipher call, and separates the collision- and preimage-resistant ones, Davies–Meyer among them, from the rest. Section D and the Challenge strip Davies–Meyer of its feed-forward XOR and invert what is left with one AES decryption.
+- **Section D — a hash from a block cipher, Challenge.** Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7. [Official source (no DOI)](https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223). Section D — a hash from a block cipher: The thesis states the Davies–Meyer fixed-point equation and separates easy internal fixed points from reaching one from a prescribed IV. Challenge: The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start.
+- **Section D — fixed points and second preimages.** John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490. [doi:10.1007/11426639_28](https://doi.org/10.1007/11426639_28). Builds expandable messages, from compression-function fixed points like the Davies–Meyer ones Section D computes or from multicollisions, and uses them to find second preimages of long messages for far less than 2ⁿ work. Section D finds a fixed point and repeats it under a chosen IV; it does not run the long-message attack.
+
+<!-- END GENERATED FURTHER READING -->
+
 ## Related Demos
 
-- [crypto-lab-babel-hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) — SHA-256, SHA3-256, BLAKE3, and HMAC in one comparison.
-- [crypto-lab-merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) — Merkle trees and inclusion proofs built on SHA-256.
-- [crypto-lab-collision-vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) — MD5/SHA-1 collisions and what breaks when collision resistance fails.
-- [crypto-lab-mac-race](https://systemslibrarian.github.io/crypto-lab-mac-race/) — HMAC, CMAC, Poly1305, and GHASH message authentication.
-- [crypto-lab-kdf-chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) — HKDF, PBKDF2, scrypt, and Argon2id, the memory-hard KDFs hashes should not replace.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/)
+- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
+- [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/)
+- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
+- [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ---
 
