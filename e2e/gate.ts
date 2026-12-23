@@ -28,7 +28,8 @@ export const NARROW = { width: 380, height: 800 };
  *
  *  2. EVERY SCAN ASSERTS ITS CONTENT IS PRESENT FIRST, and there are scans well
  *     past first paint. axe over an empty container passes having checked
- *     nothing. The whole lab is injected by JS into an empty `#app`, and its
+ *     nothing. Every exhibit is injected by JS into `#app` (only Further
+ *     reading, Related demos and the footer are static), and its
  *     result surfaces — the six-digest comparison table, the avalanche bit
  *     grids, the distribution readout and the length-extension forgery — are all
  *     downstream of a click and render nothing at all until then.
@@ -121,8 +122,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   ).toBe(true);
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
-  // The whole lab is injected by JS into an empty `#app`. Assert the structure
-  // every scan relies on is really there, so no scan can pass over a shell.
+  // Every exhibit is injected by JS into `#app`. Assert the structure every
+  // scan relies on is really there, so no scan can pass over a shell.
   await expect(page.locator('#app main .panel')).toHaveCount(6);
   await expect(page.locator('#hash-intro h2')).toContainText('What is a hash?');
   await expect(page.locator('#info-panel [role="tab"]')).toHaveCount(4);

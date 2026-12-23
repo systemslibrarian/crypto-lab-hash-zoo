@@ -1,4 +1,5 @@
 import { mountBlockCipherSection } from './blockcipher/panel';
+import { mountExhibitStrip } from './exhibit-strip';
 import { mountHashZooChallenge } from './student-challenge';
 import { describeBitFlip, inputBitStrip, maxBitPosition } from './avalanche';
 import {
@@ -204,6 +205,18 @@ function buildAppHtml(): string {
     <aside class="challenge-callout" aria-label="Challenge entry">
       <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
     </aside>
+
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#hash-intro"><span class="exhibit-strip-num" aria-hidden="true">01</span> What is a hash?</a></li>
+        <li><a class="exhibit-strip-item" href="#hash-comparison"><span class="exhibit-strip-num" aria-hidden="true">02</span> Hash Comparison</a></li>
+        <li><a class="exhibit-strip-item" href="#avalanche-section"><span class="exhibit-strip-num" aria-hidden="true">03</span> Avalanche Effect</a></li>
+        <li><a class="exhibit-strip-item" href="#construction-section"><span class="exhibit-strip-num" aria-hidden="true">04</span> Construction Comparison</a></li>
+        <li><a class="exhibit-strip-item" href="#blockcipher-section"><span class="exhibit-strip-num" aria-hidden="true">05</span> A hash from a block cipher</a></li>
+        <li><a class="exhibit-strip-item" href="#info-panel"><span class="exhibit-strip-num" aria-hidden="true">06</span> Info Panel</a></li>
+        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+      </ol>
+    </nav>
 
     <section class="panel" id="hash-intro">
       <h2>Start here - What is a hash?</h2>
@@ -668,6 +681,7 @@ export function initHashZoo(): void {
   const challenge = app.querySelector<HTMLElement>('#challenge');
   if (!challenge) throw new Error('The Challenge shell is required.');
   mountHashZooChallenge(challenge);
+  mountExhibitStrip(app);
 
   const normalizeChallengeHash = (): void => {
     if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
