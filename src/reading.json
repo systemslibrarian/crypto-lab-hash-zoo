@@ -40,7 +40,7 @@
     "doi": "10.1007/11426639_2",
     "catalogId": "CL10149",
     "checkedUtc": "2026-12-23",
-    "note": "The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B; this lab compares MD5’s digest and avalanche only, and Collision Vault shows a real collision."
+    "note": "The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B. This lab hashes with MD5 but runs no collision search; Collision Vault verifies published MD5 collision pairs."
   },
   {
     "label": "Sections C and D — the Merkle–Damgård design",
@@ -48,7 +48,7 @@
     "doi": "10.1007/0-387-34805-0_39",
     "catalogId": "CL14681",
     "checkedUtc": "2026-12-23",
-    "note": "Damgård’s way of building a hash by iterating a collision-free fixed-size function over the message blocks, with the proof that the whole hash stays collision-free: the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes from its last chaining value, and Section D builds the same chain from AES."
+    "note": "Damgård’s design principle: a hash for messages of any length, built by applying a fixed-size collision-free function block by block, the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes SHA-256 from the last chaining value of that chain, and Section D builds the same chain from AES."
   },
   {
     "label": "Section D and Challenge — block-cipher compression functions",
@@ -56,7 +56,7 @@
     "doi": "10.1007/3-540-45708-9_21",
     "catalogId": "EP2002-0066",
     "checkedUtc": "2026-12-23",
-    "note": "Analyses, with the block cipher modelled as an ideal cipher, the 64 ways Preneel, Govaerts and Vandewalle listed of building a compression function from one block-cipher call, and separates the collision- and preimage-resistant ones, Davies–Meyer among them, from the rest. Section D and the Challenge strip Davies–Meyer of its feed-forward XOR and invert what is left with one AES decryption."
+    "note": "Proves, in a black-box model of the block cipher, that the 12 of the 64 basic block-cipher hash constructions of Preneel, Govaerts and Vandewalle that they judged secure, Davies–Meyer among them, are collision resistant, shows that 8 more are too, and bounds how hard each of the 20 is to invert. Section D and the Challenge remove Davies–Meyer’s feed-forward XOR and invert what is left with one AES decryption."
   },
   {
     "label": "Section D — a hash from a block cipher, Challenge",
@@ -75,6 +75,6 @@
     "doi": "10.1007/11426639_28",
     "catalogId": "EP2004-0304",
     "checkedUtc": "2026-12-23",
-    "note": "Builds expandable messages, from compression-function fixed points like the Davies–Meyer ones Section D computes or from multicollisions, and uses them to find second preimages of long messages for far less than 2ⁿ work. Section D finds a fixed point and repeats it under a chosen IV; it does not run the long-message attack."
+    "note": "Finds second preimages of long messages for any n-bit Merkle–Damgård hash in far less than 2ⁿ work, using expandable messages: messages of many different lengths that all reach the same chaining value. Section D’s chosen-IV experiment repeats a fixed-point block to give 1, 2 and 3 blocks with one chaining value, which only the length field tells apart; the page does not run the long-message attack."
   }
 ]

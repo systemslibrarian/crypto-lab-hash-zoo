@@ -56,7 +56,7 @@
       "citation": "Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/11426639_2",
-      "catalogIdentityStatus": "DOI, title and first author Xiaoyun Wang matched the Master Catalog row CL10149, which records no year; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings. OpenAlex has no abstract, so the note keeps to the title and to what the lab already says about MD5."
+      "catalogIdentityStatus": "DOI, title and first author Xiaoyun Wang matched the Master Catalog row CL10149, which records no year; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings. OpenAlex has no abstract for this paper under any record (a title search finds only this one), so the note keeps to the title, the OpenAlex keywords (MD5, differential cryptanalysis) and what the lab itself shows about MD5. Note reworded on review 2026-12-23: this lab runs no collision search, and Collision Vault verifies published pairs."
     },
     {
       "doi": "10.1007/0-387-34805-0_39",
@@ -71,7 +71,7 @@
       "citation": "Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/0-387-34805-0_39",
-      "catalogIdentityStatus": "DOI and title matched the Master Catalog row CL14681 (venue Advances in Cryptology — CRYPTO ’89 Proceedings), which records no year or authors; OpenAlex gives Ivan Bjerre Damgård and 2007, the year of the Springer e-book record, while the citation uses 1990, the year the CRYPTO ’89 proceedings appeared. OpenAlex has no abstract, so the note keeps to the title and to the construction the paper is known for, which the lab builds."
+      "catalogIdentityStatus": "DOI and title matched the Master Catalog row CL14681 (venue Advances in Cryptology — CRYPTO ’89 Proceedings), which records no year or authors; OpenAlex gives Ivan Bjerre Damgård and 2007, the year of the Springer e-book record, while the citation uses 1990, the year the CRYPTO ’89 proceedings appeared (OpenAlex W7248975023, the zbMATH record of the same chapter, gives 1990). OpenAlex has no abstract for either record, so the note keeps to the title, the keywords (hash function design, message length) and the iterated construction the lab builds; on review 2026-12-23 the claim about the paper’s proof was taken out of the note because no abstract confirms it here."
     },
     {
       "doi": "10.1007/3-540-45708-9_21",
@@ -88,7 +88,7 @@
       "citation": "John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45708-9_21",
-      "catalogIdentityStatus": "DOI, title, year and first author John Black matched the Master Catalog row EP2002-0066. OpenAlex has no abstract, so the note keeps to the title and to the analysis the paper is known for; the lab's own claim is the one-decryption inversion it runs."
+      "catalogIdentityStatus": "DOI, title, year and first author John Black matched the Master Catalog row EP2002-0066. The DOI record has no abstract; the note was checked on review 2026-12-23 against the abstract of the same paper’s ePrint 2002/066 record in OpenAlex (W2613214081): a black-box treatment of the 64 PGV constructions, the 12 PGV judged secure proved collision resistant, 8 more shown collision resistant, and the 20 told apart by their one-wayness bounds."
     },
     {
       "doi": "10.1007/11426639_28",
@@ -104,7 +104,7 @@
       "citation": "John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/11426639_28",
-      "catalogIdentityStatus": "DOI, title and first author John Kelsey matched the Master Catalog row EP2004-0304. The catalog row gives 2004, the year of ePrint 2004/304; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings, which the citation uses. OpenAlex has no abstract, so the note keeps to the title and to what the lab's README already says about the paper (expandable messages; the long-message attack is not run here)."
+      "catalogIdentityStatus": "DOI, title and first author John Kelsey matched the Master Catalog row EP2004-0304. The catalog row gives 2004, the year of ePrint 2004/304; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings, which the citation uses. The DOI record has no abstract; the note was checked on review 2026-12-23 against the abstract of the same paper’s CiteSeerX record in OpenAlex (W2611625623): second preimages for long messages on any n-bit Damgård–Merkle hash, built from expandable messages that all reach the same intermediate hash."
     }
   ]
 }
