@@ -691,6 +691,15 @@ export function initHashZoo(): void {
   normalizeChallengeHash();
   window.addEventListener('hashchange', normalizeChallengeHash);
 
+  // The Further reading section's old address, kept for shared links.
+  const landOnFurtherReading = (): void => {
+    if (location.hash !== '#lecture-reading') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#further-reading`);
+    document.getElementById('further-reading')?.scrollIntoView({ block: 'start' });
+  };
+  landOnFurtherReading();
+  window.addEventListener('hashchange', landOnFurtherReading);
+
   // Inline jargon definitions are revealed on :hover/:focus-within. Without a
   // tab stop the .term span can never receive focus, so keyboard-only users
   // could not read them (WCAG 2.1.1).

@@ -207,6 +207,14 @@ The research papers and specifications behind this lab: where each construction 
 
 <!-- END GENERATED RELATED DEMOS -->
 
+### How the related labs connect to this one
+
+- **crypto-lab-babel-hash** — SHA-256, SHA3-256, BLAKE3, and HMAC in one comparison.
+- **crypto-lab-merkle-vault** — Merkle trees and inclusion proofs built on SHA-256.
+- **crypto-lab-collision-vault** — MD5/SHA-1 collisions and what breaks when collision resistance fails.
+- **crypto-lab-mac-race** — HMAC, CMAC, Poly1305, and GHASH message authentication.
+- **crypto-lab-kdf-chain** — HKDF, PBKDF2, scrypt, and Argon2id, the memory-hard KDFs hashes should not replace.
+
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*

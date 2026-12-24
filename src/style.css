@@ -171,6 +171,7 @@ p {
 #construction-section,
 #blockcipher-section,
 #info-panel,
+#further-reading,
 #challenge { scroll-margin-top: 5rem; }
 
 /* The exhibit strip (shared layout). --strip-line is the cell boundary. The lab's
