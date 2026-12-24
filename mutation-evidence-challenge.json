@@ -1,163 +1,163 @@
 {
-  "recordedAt": "2026-12-24T10:06:29.933Z",
+  "recordedAt": "2026-12-24T10:27:52.682Z",
   "source": "src/challenge/free-start-preimage.ts",
   "expectedMutationCount": 25,
   "baselinePassed": true,
-  "baselineArtifactSha256": "748b8e8f0f9148ebb7780402dbcf8c1d9c25b531dc9e3c84779d6fc1701d13b7",
+  "baselineArtifactSha256": "3b68175b9a7b3cf40b6bb89129b74cf95aa7c33788959c6340db97b304cf8fbe",
   "sourceSha256": "06022041ad5aef184df40bc3e09ff2d644a8b51a5943f1b1fc8b60848bc3812f",
   "mutations": [
     {
       "name": "block width reduced",
       "owner": "pins one info call, one inverse query and an exact 16-byte answer",
-      "mutantArtifactSha256": "0b238276ef510afc8bffaf2e0c2f9815c9a6fbbd685823255ad5a83d74415d16",
+      "mutantArtifactSha256": "4b1f1207a85c0948ecf5db49da2ab6ccfeb8094a88e603c4a580245efef6c5c5",
       "killed": true
     },
     {
       "name": "inverse budget widened",
       "owner": "pins one info call, one inverse query and an exact 16-byte answer",
-      "mutantArtifactSha256": "e2cfc695525f517af42429547b7bab0334f431a68c89629a7b17f8faa3a33a4f",
+      "mutantArtifactSha256": "7a9159ef28cf061dacaa4ee6b02fb81f03e8fead457385d97d325013a70efc17",
       "killed": true
     },
     {
       "name": "second info call accepted",
       "owner": "enforces strict info, inverse and result schemas",
-      "mutantArtifactSha256": "e0f2c30ae4c969ab1436d7a3b84ad3890fd6b99872bd21913bbdb8818b473f84",
+      "mutantArtifactSha256": "04b85a437923b46a283c77dacf3c0b910a692b59d7364ed013c927e899a28edd",
       "killed": true
     },
     {
       "name": "15-byte inverse input accepted",
       "owner": "enforces strict info, inverse and result schemas",
-      "mutantArtifactSha256": "0f1de7109c60df61930e94bc4ce8f5d6141a9ecc1e71b79435633695d45d607d",
+      "mutantArtifactSha256": "87b6188458ffb336d6ccab19a80aa62f76aa293c40a21496b64d4c54acf4fe9b",
       "killed": true
     },
     {
       "name": "15-byte answer accepted",
       "owner": "enforces strict info, inverse and result schemas",
-      "mutantArtifactSha256": "a293f680992181d3cfa93da39323351c7074782da2871452d45622e8dfda9a5e",
+      "mutantArtifactSha256": "9f929bab47fdd78958d6bd7fdd945fb6b084ac4bb78e827274672409f002b929",
       "killed": true
     },
     {
       "name": "zero-preimage control admitted",
       "owner": "enforces strict info, inverse and result schemas",
-      "mutantArtifactSha256": "60ad3ab9cf1239baa99753418ecd44eb219e3f06e0cc2db3ac8bf16c2c4a7da5",
+      "mutantArtifactSha256": "4efc6c42c0ba6c96b48efa6269f9c5cf5fa8181bca930ed416c9817e2d6776ee",
       "killed": true
     },
     {
       "name": "inverse query re-encrypts its result",
       "owner": "accepts the one-decryption preimage and rejects a fixed control",
-      "mutantArtifactSha256": "bd5425b755c84647cedd76d23775b3417d8a2d37309fd2cbd9c8145683e84a70",
+      "mutantArtifactSha256": "e77c848b554deda54563d50e47ed6ca94d99201c3a7163da4c922c790cd00dc4",
       "killed": true
     },
     {
       "name": "exact preimage comparison inverted",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "db4d056c128532428d20d8d5447eb18d53715b3070266a5745c2f8e2c43c46be",
+      "mutantArtifactSha256": "4025b5bf3953eb1d85e8078de91e50687bb5b838a957e509eb2970f2081c36e1",
       "killed": true
     },
     {
       "name": "target comparison inverted",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "2ba41c111149ee5e9d62966011dc0e8a91ad866616ea974fc98ee62cb3c6c374",
+      "mutantArtifactSha256": "aacdd8160858f50e6c9b9634fdad2d41bf444f4236b8a47a4347f07897beebc5",
       "killed": true
     },
     {
       "name": "feed-forward strict mismatch inverted",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "e135603891b41900255a516b16222e2d6be4a18b2a0ab4a6994099e04df84ac7",
+      "mutantArtifactSha256": "a83a32d76a6a8ddf7fda72b6533b51f3539f9d0a17bd95fee461de69250b635b",
       "killed": true
     },
     {
       "name": "exact condition removed from win",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "f87af20ff74246568fdc93b681de475f724641c6c36e908d3993f41140d346cc",
+      "mutantArtifactSha256": "a2932dd47f6afa1855a381fda1818edcf6e05186606c3e04dba07b7d4e8030a8",
       "killed": true
     },
     {
       "name": "target condition removed from win",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "133ec54256563f9921b06a5b832cea1bed519992bda90202d64ea3aa99a21b7c",
+      "mutantArtifactSha256": "765d84b7c08da54a1e52b57cb75fa8f0ec3a72c3c25465b2adda5a3ab41b9ad3",
       "killed": true
     },
     {
       "name": "feed-forward condition removed from win",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "fa073f6cdc5b32d3cbdb005364f58834b8ef35933a4d3c0ce3dc7a5ebe15b157",
+      "mutantArtifactSha256": "3e5d3b64ecaae45a46ee44d1826472166c3efca7294f1a6f123c6a98e010ca5d",
       "killed": true
     },
     {
       "name": "info-call condition removed from win",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "db63215b2a54e6fa7036fc37cd2b733c606aba3fdec1a177a2096418974cc5f1",
+      "mutantArtifactSha256": "d75f147dee48181d2b68f603950d20e38947b31797a8970516100d5d1d970e05",
       "killed": true
     },
     {
       "name": "inverse-call condition removed from win",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "4227ad0631e27fef589f1e08cdc9f34c92d91b38238071839958f9370d16769c",
+      "mutantArtifactSha256": "bac6255b67fdee4991e9eadda313d643315c1c39513d2ddde5b5e7e3b4643d13",
       "killed": true
     },
     {
       "name": "inverse calls not counted from the log",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "91c10e9afa4e1e47de2a764dbacf3f34c98def4562abbbc25f63d203f162b681",
+      "mutantArtifactSha256": "0b31570943037f00d862e0d379d7f8b4cc33618dfc0673c675b557a21c2a9ea9",
       "killed": true
     },
     {
       "name": "info() argument check removed",
       "owner": "enforces strict info, inverse and result schemas",
-      "mutantArtifactSha256": "586714e34c76e7dc34256c6a0ba97b3fb77d04160a5e6beb154f3aa36c0a57b2",
+      "mutantArtifactSha256": "f9b2be0b41806e112b4df0859ba5fdc462c5dfc367935b1df303f0a3416dafeb",
       "killed": true
     },
     {
       "name": "info() leaks the hidden input as the message block",
       "owner": "info() discloses only the public message block, target and limits",
-      "mutantArtifactSha256": "beac16af50c09fa2080ba8d52eefa0a0e8434c556f2a254658f8c032c7dbdc41",
+      "mutantArtifactSha256": "0f09d7562c97e8b652ac7742d8f48a1975247a83331df57141799e4d0e4f18a5",
       "killed": true
     },
     {
       "name": "info() leaks the hidden input as the target",
       "owner": "info() discloses only the public message block, target and limits",
-      "mutantArtifactSha256": "784f86f28b87155e9f1852b9f636496ad1b2219a718ded8ab78a86412fa11df7",
+      "mutantArtifactSha256": "a0fde796ba97f92e71034229bd50244df7b0941031895fd95da2fef4c909bb1a",
       "killed": true
     },
     {
       "name": "message block fixed for every game",
       "owner": "draws a fresh message block and a fresh hidden input in every game",
-      "mutantArtifactSha256": "4c6531b36cab8f839d9cb0a998dc801f85a9fdbcd836f794c6b141d89d5c7c95",
+      "mutantArtifactSha256": "166fb91d894859ce2f5f91907ffe2214467bc1097b0d018c663bfbdcd54067fd",
       "killed": true
     },
     {
       "name": "hidden input fixed for every game",
       "owner": "draws a fresh message block and a fresh hidden input in every game",
-      "mutantArtifactSha256": "fdc1a81bef966c3fa6f0d202de1b48f74ee4f7b7e07b23b861627748ae9fcd5b",
+      "mutantArtifactSha256": "50e521a74e4d4a33959a1df9f1c1aca7fd61e79ec23ede5de76b7707256286bf",
       "killed": true
     },
     {
       "name": "win title shown for a loss",
       "owner": "plays every shared case of python/fixtures/rules.json as the kit does",
-      "mutantArtifactSha256": "fe311c4374cb3b7f55eb02e6116c3c3b45d4f320d36636f9ea9496f1d1d26e73",
+      "mutantArtifactSha256": "f5a0cbe5649b4981366b4d7ee995989525d141b7bb926e0e4f04b0b894dbf999",
       "killed": true
     },
     {
       "name": "wrong-answer text skipped",
       "owner": "explains every result with its own text and title",
-      "mutantArtifactSha256": "4500cf661c419031ec77ba327b4387277f0749d1aea0514b4fec716b1f58055c",
+      "mutantArtifactSha256": "ae5d0c0d70b5eb18b6659ddeba3fff52f0b2487b4125e72ec472ecbf9465654c",
       "killed": true
     },
     {
       "name": "target text skipped",
       "owner": "explains every result with its own text and title",
-      "mutantArtifactSha256": "6ac51a019d3381347468b286e7ae5315776f9a6b9176f1c626e63a634e45f133",
+      "mutantArtifactSha256": "7516b6dfa6b9537d9275276863baae3c96f4d1f076a716089722e924c04d9fc7",
       "killed": true
     },
     {
       "name": "feed-forward text skipped",
       "owner": "explains every result with its own text and title",
-      "mutantArtifactSha256": "8c0d90911d6e0f17d018cf5fc902d66b987d820c4ead6ddc593239986727f001",
+      "mutantArtifactSha256": "88505e0af8a50dbf6b30c8ac128fa9377899bffed2dbeaedbda2aed300ef3d09",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "748b8e8f0f9148ebb7780402dbcf8c1d9c25b531dc9e3c84779d6fc1701d13b7",
+  "restoredArtifactSha256": "3b68175b9a7b3cf40b6bb89129b74cf95aa7c33788959c6340db97b304cf8fbe",
   "allKilled": true
 }

@@ -107,5 +107,12 @@ export function mountHashZooChallenge(panel: HTMLElement): StudentWorkspace {
       label: 'Download the Python kit',
     },
     exportFilename: 'hash-zoo-free-start-preimage.json',
+    onMount: (mounted) => {
+      // The starter prints what arrived. The printed-text box and its section share one name, which
+      // axe reports as two landmarks with the same name; the box gets a name of its own.
+      const printed = mounted.querySelector('#student-output');
+      printed?.removeAttribute('aria-labelledby');
+      printed?.setAttribute('aria-label', 'Printed text of the last game');
+    },
   });
 }

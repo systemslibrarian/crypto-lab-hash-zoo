@@ -74,6 +74,8 @@ test.describe('Python Hash Zoo free-start preimage Challenge', () => {
       'href',
       'hash-zoo-python-kit.zip',
     );
+    await expect(page.locator('#student-output')).toHaveAttribute('aria-label', 'Printed text of the last game');
+    await expect(page.locator('#student-output')).not.toHaveAttribute('aria-labelledby', /./);
     expect(await page.locator('[data-challenge-part]').evaluateAll((nodes) =>
       nodes.map((node) => (node as HTMLElement).dataset.challengePart),
     )).toEqual(['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit']);
