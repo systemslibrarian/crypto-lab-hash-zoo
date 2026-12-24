@@ -162,6 +162,9 @@ p {
   --student-alarm-bg: color-mix(in srgb, var(--danger) 12%, var(--surface));
   --student-alarm-ink: var(--text);
   --student-mono: var(--font-mono);
+  --student-display: var(--font-head);
+  /* The loaded panel is filled, so its text needs room inside its edges. */
+  padding: clamp(1rem, 3vw, 1.5rem);
 }
 
 /* Every exhibit a strip link can land on clears the sticky top bar. */
@@ -390,6 +393,7 @@ th[scope='row'] {
 }
 
 .intro-live {
+  margin-top: 0.85rem;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 0.85rem;

@@ -1,103 +1,103 @@
 {
-  "recordedAt": "2026-12-24T01:22:47.679Z",
+  "recordedAt": "2026-12-24T02:02:32.288Z",
   "source": "src/challenge/free-start-preimage.ts",
   "expectedMutationCount": 15,
   "baselinePassed": true,
-  "baselineArtifactSha256": "211d1b36f4a09abcd5530bfaa2ddfb8c7ef30f60fc76aa1270f38da8fff6d5eb",
+  "baselineArtifactSha256": "71211e405639c0af5b447618014f7ee5da6a8bd2d694b7ac7ebd7feeb9291530",
   "sourceSha256": "c89da96d7e86fb4b6e6d1e3fb46b0a630a90bbd4ed025c7fec915f893e1926d4",
   "mutations": [
     {
       "name": "block width reduced",
       "owner": "pins one info call, one inverse query and an exact 16-byte answer",
-      "mutantArtifactSha256": "e9e764323081e83f533a54f925e71d018274d11a287e416bea3a7bd48d72583a",
+      "mutantArtifactSha256": "e57a8d9a027974414c6beea4c4d94b07f9a15a395f0eff41f3c63af2411deaa4",
       "killed": true
     },
     {
       "name": "inverse budget widened",
       "owner": "pins one info call, one inverse query and an exact 16-byte answer",
-      "mutantArtifactSha256": "331f0bd5cbe541d268fa9cb0f06916dff39a4151d0f9a5b23c9067adfa73e297",
+      "mutantArtifactSha256": "d80bfa601b08198481b1912d68941b30ad19156a1e7147b51351a64bf57aef54",
       "killed": true
     },
     {
       "name": "second info call accepted",
       "owner": "enforces strict info, inverse and result schemas",
-      "mutantArtifactSha256": "c22be39fdad5ad8ceaf2f31972bb2e4ded4a60a64cac2c87d8b898bae474c215",
+      "mutantArtifactSha256": "04a09bc953ba35f27e5524914ef63d348c5e8a650ad9501b3499448f73d48e58",
       "killed": true
     },
     {
       "name": "15-byte inverse input accepted",
       "owner": "enforces strict info, inverse and result schemas",
-      "mutantArtifactSha256": "22b7ad18c21fbb3326086173d47257fd8e8eed77d9279eefdf2d690e15906fc5",
+      "mutantArtifactSha256": "cca270a40d6a9bfd664353782b10e1405023970dd6eed81963b6bc5daa0420b2",
       "killed": true
     },
     {
       "name": "15-byte answer accepted",
       "owner": "enforces strict info, inverse and result schemas",
-      "mutantArtifactSha256": "07288b10017bfe386ab512e77011526bd901e34be7351cfbb7644c14d49278db",
+      "mutantArtifactSha256": "7833f7e298a744a1d7a455e7bb682d1dc26ecb9450723599c868718a37d5fa5b",
       "killed": true
     },
     {
       "name": "zero-preimage control admitted",
       "owner": "enforces strict info, inverse and result schemas",
-      "mutantArtifactSha256": "62fca587c18f983e09788b8115f6ca20751eefc4c594fe69ffaa0cf745999ee3",
+      "mutantArtifactSha256": "34b5be8c70aed7a4f4983acef9578889b390c68e05f71aacd44b2179d1eeb038",
       "killed": true
     },
     {
       "name": "inverse query re-encrypts its result",
       "owner": "accepts the one-decryption preimage and rejects a fixed control",
-      "mutantArtifactSha256": "8cbc352a13bb40073d0932266c1a61bfe77546fab40a2bef28139cddf9b7a50d",
+      "mutantArtifactSha256": "8b376a2649433912b7a898fa155785fa1331e91e2238446144e275ae27947b4d",
       "killed": true
     },
     {
       "name": "exact preimage comparison inverted",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "d14186b8eac2867555f3a5401be7d825d0dc75ea226cfbb567c4b77918ece3bd",
+      "mutantArtifactSha256": "29b0ad7f46c43b5473723c875f02811ef44bf607ae5a514d31e4d294feeab02b",
       "killed": true
     },
     {
       "name": "target comparison inverted",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "5dd2d8d18c801b2e396a0172ea52d93325be227a6d522cc934c38b72e6ec8fac",
+      "mutantArtifactSha256": "f3e92e19fa9fda219283412abe126e393779d2f48e0e13fb960622fd0cbbf390",
       "killed": true
     },
     {
       "name": "feed-forward strict mismatch inverted",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "6eefbf890ddcedbd4252c210e810d86945aa0bfac8e3da2b473f6abe3bcb61a8",
+      "mutantArtifactSha256": "f940e5538397a7378cda8b4a15b93e3dbb3c970dcf80b9ef1a0ad99a723396de",
       "killed": true
     },
     {
       "name": "exact condition removed from win",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "e63aa0ee0aee513191389a24a7475c532d7f923029a2b92d22727996b17c5381",
+      "mutantArtifactSha256": "0275774bdd55043c4a891b1c42eec096c35c0b269746902a42425df88e7f784c",
       "killed": true
     },
     {
       "name": "target condition removed from win",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "4781f8c1f8bde4ac6f4e47b5efde56e65691436467cee7be78e3d5d1ff76f7ef",
+      "mutantArtifactSha256": "399f58ba8b5275a8f0a3cfa555e71acd557610ed8e3c2abf78ce3d629eabac68",
       "killed": true
     },
     {
       "name": "feed-forward condition removed from win",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "f27a8861329fc2985fb23615584f07e71617ea0872d87d40635653fd3ef2daae",
+      "mutantArtifactSha256": "045bad5b424e87575d4c8fab4c84e456c4da72991d7aa1ef633bbe805f96c03f",
       "killed": true
     },
     {
       "name": "info-call condition removed from win",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "54d30a974d628446d8245cfc4efe8d875ffa939971be5bf5ede38e9cd7ae473c",
+      "mutantArtifactSha256": "d533cb3417c08b819d1cb60125d19ad42c4a38404456153ce93c0f7b18f549d6",
       "killed": true
     },
     {
       "name": "inverse-call condition removed from win",
       "owner": "requires exact equality, target reproduction and a strict feed-forward mismatch",
-      "mutantArtifactSha256": "0c9fe43777988cef762ec85b11668eb4300990b63b6ef7f2f76903d89582dc17",
+      "mutantArtifactSha256": "833bfa15c21b4a7bfe74e0048348edb7e8b852f1eeddf76f5186f28e492c13fb",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "211d1b36f4a09abcd5530bfaa2ddfb8c7ef30f60fc76aa1270f38da8fff6d5eb",
+  "restoredArtifactSha256": "71211e405639c0af5b447618014f7ee5da6a8bd2d694b7ac7ebd7feeb9291530",
   "allKilled": true
 }
