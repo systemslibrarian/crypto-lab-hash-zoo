@@ -25,6 +25,10 @@ const contractOwner = 'pins one info call, one inverse query and an exact 16-byt
 const recoveryOwner = 'accepts the one-decryption preimage and rejects a fixed control';
 const schemaOwner = 'enforces strict info, inverse and result schemas';
 const evidenceOwner = 'requires exact equality, target reproduction and a strict feed-forward mismatch';
+const infoOwner = 'info() discloses only the public message block, target and limits';
+const freshOwner = 'draws a fresh message block and a fresh hidden input in every game';
+const explainOwner = 'explains every result with its own text and title';
+const parityOwner = 'plays every shared case of python/fixtures/rules.json as the kit does';
 
 const mutations = [
   ['block width reduced', 'export const BLOCK_BYTES = 16;', 'export const BLOCK_BYTES = 15;', contractOwner],
@@ -107,6 +111,66 @@ const mutations = [
     ',',
     evidenceOwner,
   ],
+  [
+    'inverse calls not counted from the log',
+    "const inverseCalls = log.filter((entry) => entry.method === 'inverse').length;",
+    'const inverseCalls = INVERSE_BUDGET;',
+    evidenceOwner,
+  ],
+  [
+    'info() argument check removed',
+    "if (!noArgument(argument)) throw new TypeError('Call oracle.info() with no argument.');",
+    "if (false && !noArgument(argument)) throw new TypeError('Call oracle.info() with no argument.');",
+    schemaOwner,
+  ],
+  [
+    'info() leaks the hidden input as the message block',
+    'message_block: messageBlock.slice(),',
+    'message_block: expectedPreimage.slice(),',
+    infoOwner,
+  ],
+  [
+    'info() leaks the hidden input as the target',
+    'target: target.slice(),',
+    'target: expectedPreimage.slice(),',
+    infoOwner,
+  ],
+  [
+    'message block fixed for every game',
+    '? freshBlock()',
+    '? new Uint8Array(BLOCK_BYTES).fill(7)',
+    freshOwner,
+  ],
+  [
+    'hidden input fixed for every game',
+    '? freshNonZeroBlock()',
+    '? freshNonZeroBlock().fill(9)',
+    freshOwner,
+  ],
+  [
+    'win title shown for a loss',
+    'title: result.won ? WIN_TITLE : LOSS_TITLE,',
+    'title: WIN_TITLE,',
+    parityOwner,
+  ],
+  [
+    'wrong-answer text skipped',
+    'if (!result.exact) {',
+    'if (false) {',
+    explainOwner,
+  ],
+  [
+    'target text skipped',
+    'if (!result.targetMatches) {',
+    'if (false) {',
+    explainOwner,
+  ],
+  [
+    'feed-forward text skipped',
+    'if (!result.feedForwardBlocksShortcut) {',
+    'if (false) {',
+    explainOwner,
+  ],
 ];
 
 function run(command, args) {
@@ -149,7 +213,15 @@ const build = () => {
   requirePass('npm', ['run', 'build'], 'production build failed');
   return artifactHash();
 };
-const test = () => run('npx', ['vitest', 'run', testFile]);
+const test = () => run('npx', ['vitest', 'run', testFile, '--reporter=default', '--reporter=json', '--outputFile.json=mutation-logs/result.json']);
+/** Names of the tests that failed in the last run (the default report also names tests that passed). */
+const failedTests = () => {
+  const report = JSON.parse(readFileSync(join(temporary, 'mutation-logs/result.json'), 'utf8'));
+  return report.testResults
+    .flatMap((file) => file.assertionResults)
+    .filter((result) => result.status === 'failed')
+    .map((result) => result.title);
+};
 const restore = () => writeFileSync(join(temporary, sourceFile), original);
 const skipped = new Set([
   '.git', 'node_modules', 'dist', 'coverage', 'test-results', 'playwright-report',
@@ -193,7 +265,7 @@ try {
     }
     const result = test();
     const output = result.stdout + result.stderr;
-    if (result.status === 0 || !output.includes(owner) || !/AssertionError|expected|Error:/.test(output)) {
+    if (result.status === 0 || !failedTests().includes(owner) || !/AssertionError|expected|Error:/.test(output)) {
       throw new Error(`${name}: named owner did not kill the mutant\n${output}`);
     }
     evidence.mutations.push({ name, owner, mutantArtifactSha256, killed: true });

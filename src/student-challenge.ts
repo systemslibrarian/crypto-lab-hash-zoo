@@ -17,29 +17,29 @@ import {
 export const PYTHON_STARTER = starter;
 export const PYTHON_INVERSE_ONCE = solution;
 
-const exercise: StudentExercise<Uint8Array> = {
+export const freeStartExercise: StudentExercise<Uint8Array> = {
   id: 'hash-zoo-free-start-preimage',
-  label: 'Invert the missing feed-forward wire',
+  label: 'Undo AES when the feed-forward wire is missing',
   description:
-    'Recover the AES input that reaches a fresh target when the compression function is stripped down to the block-cipher permutation.',
+    `Find the hidden ${BLOCK_BYTES}-byte input x of an AES step that no longer XORs x into its output.`,
   inputHint:
     `Return exactly ${BLOCK_BYTES} bytes. Hex text is not the answer type: bytes.fromhex("00" * ${BLOCK_BYTES}) is ${BLOCK_BYTES} zero bytes, while "00" * ${BLOCK_BYTES} is a string.`,
   apiHint:
-    `def recover(oracle) calls info() exactly ${INFO_BUDGET} time and inverse(block) exactly ${INVERSE_BUDGET} time. info() returns the public message_block/AES key and target; inverse() runs one AES-128 block decryption under that trial's key.`,
+    `def recover(oracle) calls info() exactly ${INFO_BUDGET} time and inverse(block) exactly ${INVERSE_BUDGET} time. info() gives the message block m (the AES key) and the target. inverse(block) decrypts one ${BLOCK_BYTES}-byte block with AES-128 under this game's key m.`,
   metric: {
     kind: 'recovery',
     explanation:
-      'Recovery success is the fraction of fresh message blocks and targets for which the exact 16-byte input independently reproduces the target and the restored feed-forward control does not. A blind 128-bit block succeeds with probability about 2^-128.',
+      `Success rate: the share of games in which your ${BLOCK_BYTES} bytes are exactly the hidden input x and you made exactly ${INFO_BUDGET} info call and ${INVERSE_BUDGET} inverse call. A random guess of x is right with probability about 2^-128, so a program without the idea should win no game.`,
   },
   card: {
     construction:
-      "The broken compression is h'(m, x) = AES_m(x): the 16-byte message block is the AES key, the 16-byte chaining value is its input, and the feed-forward XOR is absent.",
+      "The broken step is h'(m, x) = AES_m(x): the 16-byte message block m (Section D calls it k) is the AES key and the 16-byte chaining value x is the AES input. Section D's Davies–Meyer step also XORs x into the output, h(m, x) = AES_m(x) XOR x. Here that feed-forward XOR is missing.",
     game:
-      'Recover the unique input x for a fresh public message block m and target y. The input remains private until scoring.',
+      'Each game draws a new random message block m and a new random non-zero x, and computes the target y = AES_m(x). You get m and y. Return x. The game never shows x to your program.',
     budget:
-      `Exactly ${INFO_BUDGET} free info call and exactly ${INVERSE_BUDGET} inverse AES-block query. The result must be exactly ${BLOCK_BYTES} bytes; missing or extra queries, malformed calls and wrong types fail closed.`,
+      `Exactly ${INFO_BUDGET} info() call and exactly ${INVERSE_BUDGET} inverse(block) call. If your program skips one of them, the game is lost. A second info() or inverse(block) call, or a block that is not ${BLOCK_BYTES} bytes, ends the game as an error, even if your program catches it.`,
     predict:
-      'One inverse call should recover every eligible trial. A fixed 16-byte answer should almost never succeed.',
+      'In how many of 10 games will your program find x? And in how many will a program win that always returns bytes(16)?',
     // The card's reading note and link, as the shared withReadingNotes helper wrote them
     // before the Further reading list moved to src/reading.json (the same thesis is listed
     // there for Section D and the Challenge).
@@ -49,7 +49,7 @@ const exercise: StudentExercise<Uint8Array> = {
     links: [
       {
         href: 'https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223',
-        label: 'Toz (2013); official KU Leuven thesis, no DOI, official source (no DOI)',
+        label: 'Toz (2013), KU Leuven doctoral dissertation (official source, no DOI)',
       },
     ],
   },
@@ -57,15 +57,15 @@ const exercise: StudentExercise<Uint8Array> = {
   python: {
     starter,
     apiHint:
-      'def recover(oracle) -> bytes returns the 16-byte preimage. info() returns message_block and target as bytes; inverse(block) accepts exactly one 16-byte AES target.',
+      `def recover(oracle) -> bytes returns x as ${BLOCK_BYTES} bytes. info() returns a dict with message_block and target (both bytes). inverse(block) takes one ${BLOCK_BYTES}-byte block and returns ${BLOCK_BYTES} bytes.`,
   },
   worked: {
     source: `async function attack(oracle) { const info = await oracle.info(); return oracle.inverse(info.target); }`,
     pythonSource: solution,
-    title: 'Use the inverse already exposed by the stripped construction',
-    prediction: 'Exact recovery on every fresh non-zero preimage.',
+    title: 'Decrypt the target once',
+    prediction: 'Wins every game: 10 of 10. A program that always returns bytes(16) wins none.',
     explanation:
-      "AES under a fixed key is a permutation, so decrypting y returns the unique x with AES_m(x) = y. Davies–Meyer computes AES_m(x) XOR x instead; because eligible trials exclude x = 0, restoring that wire strictly changes the target and defeats this one-call shortcut.",
+      "With a fixed key, AES is a permutation: every output block comes from exactly one input block, and decryption gives that input back. The key m is public, so decrypting y gives the one x with AES_m(x) = y. Davies–Meyer outputs AES_m(x) XOR x instead. Now x is both inside AES and outside it, so one decryption no longer gives x. Because x is never all zero in this game, AES_m(x) XOR x differs from y, so the checker can show that your x does not reach y through Davies–Meyer.",
   },
   createGame: () => createFreeStartPreimageChallenge(),
 };
@@ -73,31 +73,32 @@ const exercise: StudentExercise<Uint8Array> = {
 export function mountHashZooChallenge(panel: HTMLElement): StudentWorkspace {
   panel.classList.add('student-workspace');
   return mountStudentWorkspace(panel, {
-    exercises: [exercise],
+    exercises: [freeStartExercise],
     kind: 'Recover',
     level: 'Beginner',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
-    goal: 'Recover a fresh free-start preimage after the feed-forward wire is removed.',
+    goal: 'Find the hidden input of an AES hash step that has lost its feed-forward wire.',
     intro:
-      'Section D shows the inverse for you. Here your own Python program receives a fresh AES message block and target, chooses the one permitted oracle call, and returns the block that reaches that target.',
+      'In Section D, the button “Find a preimage” finds such an input for you when the feed-forward XOR is switched off. Now your own Python program does it. Each game gives your program a new message block (the AES key) and a new target. Your program returns the 16-byte input that AES maps to that target.',
     rules:
-      `Every trial samples a fresh public 16-byte message block and a fresh non-zero hidden preimage, then publishes its AES target. Call info() exactly ${INFO_BUDGET} time, call inverse(block) exactly ${INVERSE_BUDGET} time, and return exactly ${BLOCK_BYTES} bytes. The checker requires exact equality, independently recomputes the stripped compression, and verifies that restoring feed-forward produces a strict mismatch. Missing or extra queries, exceptions, malformed values and timeouts fail closed.`,
+      `Each game draws a new public 16-byte message block m and a new hidden non-zero input x, and gives you the target y = AES_m(x). Call info() exactly ${INFO_BUDGET} time, call inverse(block) exactly ${INVERSE_BUDGET} time, and return exactly ${BLOCK_BYTES} bytes. You win when your bytes are exactly x. The checker also encrypts your bytes again to check that they reach y, and checks that with the feed-forward XOR put back they do not. If your program skips one of the two calls, the game is lost. A second call or a wrong argument ends the game as an error, even if your program catches it. So does an exception that your program does not catch, a wrong answer type, or more than 4 seconds in one game. An error stops the whole run and is never a win.`,
     runtimeHint:
-      'Every trial receives a fresh Python namespace, message block, target and hidden preimage. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
+      'Every game starts your program again with a new message block, target and hidden input. Python runs in a separate worker. If a game takes longer than 4 seconds, the worker is stopped and the next Run starts a new one.',
     traceHint:
-      'The transcript shows public blocks and bounded oracle calls. It does not print the hidden preimage before scoring.',
+      'The record of the last game lists each oracle call: what your program sent and what it got back.',
     languages: ['python'],
     classroom: {
       title: 'A classroom experiment',
       steps: [
-        'Read the fresh public target and message block.',
-        'Use the single inverse query to reverse the AES permutation.',
-        'Return the raw 16-byte input, not its hexadecimal text.',
-        'Explain why XORing that input back into the AES output breaks the shortcut.',
+        'Run the starter and see that it wins no game.',
+        'Look at the message block and the target that it prints: they are all that your program is given.',
+        'Decide which block to send with your one inverse call. Return 16 bytes, not their hex text.',
+        'Run 10 games and compare the success rate with your prediction.',
+        'Explain in your own words why XORing x into the AES output (Davies–Meyer) stops this attack.',
       ],
       handIn:
-        'Submit your Python program, completed run identifier and success interval, plus one sentence distinguishing a free-start compression preimage from a preimage of the fixed-IV hash.',
+        'Hand in your Python program, the success rate and 95% interval of one batch of 10 games, and one sentence on why this is only a free-start preimage: your program finds a chaining value x, but a preimage of the whole hash must start from the fixed IV.',
     },
     defaultTrials: 10,
     maxTrials: 20,

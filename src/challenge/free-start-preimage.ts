@@ -95,6 +95,26 @@ export function evaluateFreeStartPreimage(
   };
 }
 
+export const WIN_TITLE = 'Free-start preimage recovered';
+export const LOSS_TITLE = 'Preimage rejected';
+
+/** The result text: why the game was won, or the first rule that the answer broke. */
+export function explainFreeStartPreimage(result: FreeStartEvaluation): string {
+  if (result.won) {
+    return 'Your 16 bytes are the hidden input x: AES under the message block maps them to the target. With the feed-forward XOR put back (Davies–Meyer), the same x gives a different output, so the shortcut works only without the wire.';
+  }
+  if (!result.exact) {
+    return 'Your 16 bytes are not the hidden input x. Find the one block x with AES_m(x) = target for this game\'s message block m.';
+  }
+  if (!result.targetMatches) {
+    return 'AES under the message block does not map your 16 bytes to the target.';
+  }
+  if (!result.feedForwardBlocksShortcut) {
+    return 'With the feed-forward XOR put back, your 16 bytes still reach the target, so this game cannot show what the wire changes.';
+  }
+  return `Call info() exactly ${INFO_BUDGET} time and inverse(block) exactly ${INVERSE_BUDGET} time. Your program made ${result.infoCalls} info call${result.infoCalls === 1 ? '' : 's'} and ${result.inverseCalls} inverse call${result.inverseCalls === 1 ? '' : 's'}.`;
+}
+
 export function createFreeStartPreimageChallenge(
   options: FreeStartOptions = {},
 ): StudentGame<Uint8Array> {
@@ -149,16 +169,8 @@ export function createFreeStartPreimageChallenge(
       );
       return {
         won: result.won,
-        title: result.won ? 'Free-start preimage recovered' : 'Preimage rejected',
-        detail: result.won
-          ? 'The returned 16 bytes independently reproduce the target under the stripped AES compression, while restoring Davies–Meyer feed-forward changes the output.'
-          : !result.exact
-            ? 'Return the unique 16-byte AES input for this message block and target.'
-            : !result.targetMatches
-            ? 'The returned bytes did not independently reproduce the target.'
-            : !result.feedForwardBlocksShortcut
-              ? 'The feed-forward control did not produce the required strict mismatch.'
-              : `Use exactly ${INFO_BUDGET} info call and ${INVERSE_BUDGET} inverse call.`,
+        title: result.won ? WIN_TITLE : LOSS_TITLE,
+        detail: explainFreeStartPreimage(result),
         record: {
           exact_preimage: result.exact,
           target_reproduced: result.targetMatches,

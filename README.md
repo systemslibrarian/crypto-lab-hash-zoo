@@ -6,7 +6,7 @@ Hash Zoo is an interactive side-by-side comparison of six hash functions: SHA-25
 
 Section D adds an AES-128 Davies–Meyer teaching hash using `@noble/ciphers`, with free-start preimages, fixed points, and an ambiguous-padding collision. It preserves the existing full-round hash comparison and length-extension paths.
 
-The **Challenge** turns Section D's missing-feed-forward weakness into a student-written Python experiment. Each trial publishes a fresh AES-128 message block and target, keeps a fresh non-zero preimage hidden, and permits one inverse-block query. The checker accepts only the exact 16-byte preimage after independently reproducing the target and proving that restoring Davies–Meyer feed-forward changes it. Python runs locally in an isolated browser worker; a downloadable kit supplies the same contract for offline work.
+The **Challenge** turns Section D's missing-feed-forward weakness into a student-written Python experiment. Each game publishes a fresh AES-128 message block m and a target y = AES_m(x) for a fresh hidden non-zero input x, and allows exactly one `info()` call and exactly one `inverse(block)` call (one AES decryption under m). The program wins when it returns exactly x; the checker also encrypts the answer again to check that it reaches y, and checks that with Davies–Meyer's feed-forward XOR put back it does not. Python runs locally in an isolated browser worker; a downloadable kit plays the same games on your own computer, with the student's program in a separate Python process, where the hidden input is not present.
 
 Every digest, forged tag, and avalanche count in Sections A–C is computed in-browser from the real `@noble/hashes` primitives — no hardcoded or faked output. The length-extension forgery is proven at runtime by recomputing SHA-256 over the reconstructed message from scratch and asserting equality.
 
@@ -17,7 +17,7 @@ Every digest, forged tag, and avalanche count in Sections A–C is computed in-b
 3. **Section B — Avalanche Effect.** Flip one input bit (shown highlighted in an input-bit strip) and watch ~50% of the 256 output bits flip. A per-byte heatmap encodes how many bits changed in each output byte (uniform diffusion), and a "flip every bit" sweep plots the distribution of output-diff percentages, showing ~50% is a statistical law, not one lucky result.
 4. **Section C — Construction Comparison + length extension.** Merkle-Damgård, sponge, and tree diagrams, plus an interactive length-extension forgery: from a published SHA-256 tag and its length alone (never the secret bytes), append attacker data and produce a valid extended tag — then see it verified against a from-scratch recompute. Contrasts with the sponge's withheld capacity lane.
 5. **Section D — A hash from a block cipher.** Wire a real AES block through feed-forward XOR, remove the wire to get a free-start preimage in one decryption, compute a fixed point, and compare zero-fill with length-delimited padding. Inspect every AES block of both message chains; a separate chosen-IV experiment repeats the fixed point. This 128-bit-state teaching hash is not for use.
-6. **Challenge — recover the missing-wire preimage.** Write `recover(oracle)` in Python, inspect the fresh public block and target, use at most one inverse query, and return the raw 16-byte AES input. Run identifiers, transcripts, success intervals, a fixed-answer baseline, solution disclosure, safe share links, and the offline Python kit make the result reproducible.
+6. **Challenge — recover the missing-wire preimage.** Write `recover(oracle)` in Python, read the fresh public block and target with `info()`, use exactly one `inverse(block)` call, and return the raw 16-byte AES input. The panel shows success intervals, the oracle calls of the last game, the worked solution on request and safe share links; the offline Python kit plays the same games.
 7. **Info Panel.** Tabbed construction notes with inline jargon glossaries (IV, chaining value, rate/capacity, sponge, XOF, SIMD) and "Advanced" disclosures gating Davies-Meyer and Keccak-f[1600], plus guidance on choosing a hash function.
 8. **Further reading.** The research papers and specifications behind the lab, each labelled with the exhibit it supports: FIPS 180-4 and FIPS 202, the 2026 ToSC sponge analysis, the official C2SP BLAKE3 specification, Wang and Yu's MD5 collision attack, Damgård's iterated-hash design principle, Black, Rogaway and Shrimpton's analysis of block-cipher compression functions, Deniz Toz's KU Leuven dissertation for the Davies–Meyer fixed-point and free-start context, and Kelsey and Schneier's expandable-message second-preimage attack. The list is under Further Reading below.
 
@@ -36,7 +36,7 @@ Every digest, forged tag, and avalanche count in Sections A–C is computed in-b
 
 Start with the "what is a hash?" box and type to watch a live fingerprint. Type or paste any message into the Section A textarea and click "Hash All Six" to see hex output and construction metadata for all six algorithms (timing lives behind the "show indicative timing" toggle). Use the bit-position slider in Section B to flip a single bit — the flipped input bit is highlighted in an input strip beside the avalanche grids (128, 160, or 256 cells) — then run the "flip every bit" sweep to see the ~50% distribution. In Section C, run the length-extension forgery to watch a valid extended SHA-256 tag appear from a published tag alone. Click "Padding info" to inspect the SHA-256 padded block and SHA-3 rate/capacity split.
 
-In the Challenge, run the starter as a fixed-answer control, then use `oracle.info()` and the single `oracle.inverse(block)` call to recover each fresh target. A blind fixed block succeeds with probability about 2^-128; the one-decryption solution should recover every eligible trial.
+In the Challenge, run the starter as a fixed-answer control, then use `oracle.info()` and the single `oracle.inverse(block)` call to recover the hidden input of each fresh target. A guessed block is right with probability about 2^-128, so the starter should win no game; the one-decryption solution should win every game.
 
 ## About the Timings (read before comparing speeds)
 
@@ -91,11 +91,11 @@ The browser needs no server-side Python. To run the downloadable kit's tests and
 The hash wiring is covered by unit tests (Vitest) so a mislabelled or swapped algorithm cannot ship silently:
 
 ```bash
-npm run test:unit              # 69 Vitest unit/property/contract tests
-npm run test:python            # 5 offline Python-kit tests + 3 reference trials
-npm run test:challenge         # 11 production-browser Challenge tests
-npm run test:e2e               # 70 full Playwright claim/accessibility tests
-npm run test:challenge-mutations # 15 named Challenge defects must be killed
+npm run test:unit              # 76 Vitest unit/property/contract tests
+npm run test:python            # 20 offline Python-kit tests + 3 reference trials
+npm run test:challenge         # 12 production-browser Challenge tests
+npm run test:e2e               # 71 full Playwright claim/accessibility tests
+npm run test:challenge-mutations # 25 named Challenge defects must be killed
 npm test                       # unit + Python + Challenge mutation gates
 npm run check                  # build + unit + Python + complete browser suite
 ```
@@ -155,13 +155,16 @@ The new section is included in the complete accessibility walks, with an
 additional 320px state walk. No header, theme, footer, existing hash primitive,
 length-extension code or reduced-round research exhibit is changed.
 
-The Python Challenge adds six focused unit tests, five offline-kit tests, and
-eleven production-browser tests. The browser coverage includes 10/10 recovery,
-a 0/10 fixed-block control, strict schemas and budgets, fresh-run lifecycle,
+The Python Challenge adds thirteen focused unit tests, twenty offline-kit tests, and
+twelve production-browser tests. The unit tests and the kit tests read the same
+games, refusals and result texts from `python/fixtures/rules.json`, so the page and
+the kit cannot drift apart. The browser coverage includes 10/10 recovery,
+0/10 fixed-block and returned-target controls, a wrong argument and an exceeded
+limit that end the game even when the program catches the error, fresh-run lifecycle,
 exceptions, wrong result types, an externally terminated infinite loop, runtime
 load failure, share-fragment safety, and axe/reflow scans at 1280, 380, and 320
-pixels. `npm run test:challenge-mutations` builds and tests 15 concrete source
-defects, requires the named owner to kill each one, and verifies that both source
+pixels. `npm run test:challenge-mutations` builds and tests 25 concrete source
+defects, requires the named owner test to fail for each one, and verifies that both source
 and production artifact return exactly to the baseline afterward.
 
 Sources: [NIST SP 800-38A, Appendix F](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf);

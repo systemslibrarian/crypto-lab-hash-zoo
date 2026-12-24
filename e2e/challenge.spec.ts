@@ -7,6 +7,11 @@ const SOLUTION = readFileSync(
   'utf8',
 );
 const FIXED = 'def recover(oracle) -> bytes:\n    oracle.info()\n    return bytes(16)\n';
+// The control keeps the one inverse call but returns the target instead of its decryption.
+const CONTROL = SOLUTION.replace(
+  'return oracle.inverse(info["target"])',
+  'oracle.inverse(info["target"])\n    return info["target"]',
+);
 
 async function runBatch(page: Page, source: string, trials: number): Promise<number> {
   await page.locator('#student-code').fill(source);
@@ -92,6 +97,28 @@ test.describe('Python Hash Zoo free-start preimage Challenge', () => {
 
     expect(await runBatch(page, FIXED, 10)).toBe(0);
     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(firstId);
+
+    expect(CONTROL).not.toBe(SOLUTION);
+    expect(await runBatch(page, CONTROL, 10)).toBe(0);
+    await expect(page.locator('#student-trial')).toContainText('Your 16 bytes are not the hidden input x.');
+  });
+
+  test('names a wrong argument and an exceeded limit, even when the program catches the error', async ({ page }) => {
+    await page.goto('./#challenge');
+    const head = 'def recover(oracle) -> bytes:\n    info = oracle.info()\n';
+    await runForError(page, `${head}    try:\n        oracle.inverse(bytes(15))\n    except Exception:\n        pass\n    return oracle.inverse(info["target"])\n`);
+    await expect(page.locator('#student-state')).toContainText(
+      'Wrong length: oracle.inverse(block) must be exactly 16 bytes (1 block), but you sent 15.',
+    );
+    await runForError(page, `${head}    x = oracle.inverse(info["target"])\n    try:\n        oracle.inverse(info["target"])\n    except Exception:\n        pass\n    return x\n`);
+    await expect(page.locator('#student-state')).toContainText(
+      'Over budget: this game allows 1 oracle call, and your program made call number 2 (oracle.inverse).',
+    );
+    await runForError(page, 'def recover(oracle) -> bytes:\n    oracle.info("please")\n    return bytes(16)\n');
+    await expect(page.locator('#student-state')).toContainText('Call oracle.info() with no argument.');
+    await runForError(page, `${head}    try:\n        oracle.info()\n    except Exception:\n        pass\n    return oracle.inverse(info["target"])\n`);
+    await expect(page.locator('#student-state')).toContainText('at most 1 calls to its public helper oracles');
+    await expect(page.locator('#student-completed')).toHaveText('0');
   });
 
   test('preserves a fresh result on no-op events, retires edits and reruns freshly', async ({ page }) => {
